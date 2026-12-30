@@ -399,6 +399,12 @@ RdpClientStartWithChannel(PRDP_CLIENT Client, const char *User, RDP_CLIENT_CHANN
 }
 
 BOOL
+RdpClientStartSizedAs(PRDP_CLIENT Client, const char *User, const char *Password, UINT32 Width, UINT32 Height)
+{
+    return ClientStart(Client, User, NULL, Password, Width, Height, NULL, NULL);
+}
+
+BOOL
 RdpClientWaitConnected(PRDP_CLIENT Client)
 {
     BOOL Finished = WaitForSingleObject(Client->Connected, 120000) == WAIT_OBJECT_0;
